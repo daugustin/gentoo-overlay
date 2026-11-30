@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>hossie@hossie.de</email>
+		<name>Daniel Augustin</name>
+	</maintainer>
+	<longdescription>
+		SolidCraft is an open-source parametric 3D CAD application written in
+		Rust, with sketches, constraints, features and STEP/STL/3MF exchange.
+		Besides the desktop app it ships solidcraft-cli for headless use and
+		as an MCP server for automation.
+	</longdescription>
+	<use>
+		<flag name="telemetry">Compile in the anonymous, opt-in usage statistics (one daily report of tool usage, asked for on first start)</flag>
+	</use>
+	<upstream>
+		<bugs-to>https://github.com/tangency-labs/solidcraft/issues</bugs-to>
+		<doc>https://solidcraft.io/</doc>
+		<remote-id type="github">tangency-labs/solidcraft</remote-id>
+	</upstream>
+</pkgmetadata>
