@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>hossie@hossie.de</email>
+	</maintainer>
+	<use>
+		<flag name="nvidia">Read NVIDIA GPU metrics through NVML via <pkg>dev-python/nvidia-ml-py</pkg></flag>
+	</use>
+	<upstream>
+		<bugs-to>https://github.com/shanselman/gputaskman/issues</bugs-to>
+		<remote-id type="github">shanselman/gputaskman</remote-id>
+		<remote-id type="pypi">gputaskman</remote-id>
+	</upstream>
+</pkgmetadata>
