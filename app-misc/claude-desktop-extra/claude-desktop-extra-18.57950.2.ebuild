@@ -520,8 +520,6 @@ QA_PREBUILT="usr/lib/${MY_PN}/*"
 # only with sys-apps/systemd, elogind's equivalent going by another name, so
 # there is nothing portable to depend on.
 RDEPEND="
-	!app-misc/claude-desktop-aaddrick
-	!app-misc/claude-desktop-official
 	cowork? (
 		app-emulation/qemu[qemu_softmmu_targets_x86_64]
 		app-emulation/virtiofsd
