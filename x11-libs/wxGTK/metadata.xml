@@ -11,12 +11,16 @@
 		3.x, which requires wxWidgets 3.3.
 	</longdescription>
 	<use>
+		<flag name="appindicator">
+			Use <pkg>dev-libs/libayatana-appindicator</pkg> for wxTaskBarIcon,
+			required for tray icons under Wayland.
+		</flag>
 		<flag name="gstreamer">
 			Enable the wxMediaCtrl class for playing audio and video through
 			gstreamer.
 		</flag>
 		<flag name="sdl">
-			Use Simple Directmedia Layer (<pkg>media-libs/libsdl2</pkg>) for
+			Use Simple DirectMedia Layer (<pkg>media-libs/libsdl3</pkg>) for
 			audio.
 		</flag>
 	</use>

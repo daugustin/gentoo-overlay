@@ -17,17 +17,21 @@ SRC_URI="
 S="${WORKDIR}/wxWidgets-${PV}"
 
 LICENSE="wxWinLL-3 GPL-2 doc? ( wxWinFDL-3 )"
-SLOT="${WXRELEASE}/${WXVERSIONTAG}"
+# 3.3 is a development branch: every release bumps the soname
+SLOT="${WXRELEASE}/${PV}"
 KEYWORDS="~amd64"
-IUSE="+X curl doc debug keyring gstreamer libnotify +lzma opengl pch sdl +spell test tiff wayland webkit"
-REQUIRED_USE="test? ( tiff ) tiff? ( X ) spell? ( X ) keyring? ( X )"
+IUSE="+X appindicator curl doc debug keyring gstreamer libnotify +lzma opengl pch sdl +spell test tiff wayland webkit"
+REQUIRED_USE="
+	test? ( tiff ) tiff? ( X ) spell? ( X ) keyring? ( X )
+	appindicator? ( X )
+"
 RESTRICT="!test? ( test )"
 
 RDEPEND="
 	>=app-eselect/eselect-wxwidgets-20131230
 	dev-libs/expat[${MULTILIB_USEDEP}]
 	dev-libs/libpcre2[pcre16,pcre32,unicode]
-	sdl? ( media-libs/libsdl2[${MULTILIB_USEDEP}] )
+	sdl? ( media-libs/libsdl3[${MULTILIB_USEDEP}] )
 	curl? ( net-misc/curl )
 	lzma? ( app-arch/xz-utils )
 	X? (
@@ -45,6 +49,7 @@ RDEPEND="
 		x11-libs/libXxf86vm[${MULTILIB_USEDEP}]
 		media-libs/fontconfig
 		x11-libs/pango[${MULTILIB_USEDEP}]
+		appindicator? ( dev-libs/libayatana-appindicator )
 		keyring? ( app-crypt/libsecret )
 		gstreamer? (
 			media-libs/gstreamer:1.0[${MULTILIB_USEDEP}]
@@ -59,14 +64,19 @@ RDEPEND="
 		spell? ( app-text/gspell:= )
 		tiff? ( media-libs/tiff:=[${MULTILIB_USEDEP}] )
 		webkit? ( net-libs/webkit-gtk:4.1= )
+		wayland? ( dev-libs/wayland[${MULTILIB_USEDEP}] )
 	)"
 DEPEND="${RDEPEND}
 	opengl? ( virtual/glu[${MULTILIB_USEDEP}] )
-	X? ( x11-base/xorg-proto )"
+	X? (
+		x11-base/xorg-proto
+		wayland? ( dev-libs/wayland-protocols )
+	)"
 BDEPEND="
 	test? ( >=dev-util/cppunit-1.8.0 )
 	>=app-eselect/eselect-wxwidgets-20131230
-	virtual/pkgconfig"
+	virtual/pkgconfig
+	wayland? ( dev-util/wayland-scanner )"
 
 # Note about the gst-plugin-base dep: The build system queries for it,
 # but doesn't link it for some reason?  Either way - probably best to
@@ -78,7 +88,6 @@ BDEPEND="
 PATCHES=(
 	"${FILESDIR}/${PN}-3.3.1-configure-tests.patch"
 	"${FILESDIR}/${PN}-3.3.2-wayland-control.patch"
-	"${FILESDIR}/${PN}-3.2.1-prefer-lib64-in-tests.patch"
 	"${FILESDIR}/${PN}-3.2.5-dont-break-flags.patch"
 )
 
@@ -147,6 +156,7 @@ multilib_src_configure() {
 		--without-gnomevfs
 		$(use_enable gstreamer mediactrl)
 		$(multilib_native_use_enable webkit webview)
+		$(multilib_native_use_with appindicator)
 		$(use_with libnotify)
 		$(use_with opengl)
 		$(use_with tiff libtiff sys)
