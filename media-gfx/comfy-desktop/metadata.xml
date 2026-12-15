@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>hossie@hossie.de</email>
+		<name>Daniel Augustin</name>
+	</maintainer>
+	<longdescription>
+		Comfy Desktop is the official Electron desktop app for ComfyUI. It
+		creates and manages several independent ComfyUI installs side by side,
+		each with its own downloaded Python and PyTorch environment, and
+		handles updates, custom nodes and snapshots. This package is built from
+		the upstream git tag into a vendored tarball (see
+		files/comfy-desktop-mkdist.sh). Upstream's bundled bootstrap Python is
+		replaced by the system interpreter with dev-python/pygit2, which only
+		runs the app's git helper.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">Comfy-Org/Comfy-Desktop</remote-id>
+	</upstream>
+</pkgmetadata>
