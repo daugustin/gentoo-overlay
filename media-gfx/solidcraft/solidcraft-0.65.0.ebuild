@@ -77,17 +77,18 @@ CRATES="
 	byteorder-lite@0.1.0
 	byteorder@1.5.0
 	bytes@1.12.1
-	cadmpeg-codec-freecad@0.6.12
-	cadmpeg-codec-iges@0.6.12
-	cadmpeg-codec-rhino@0.6.12
-	cadmpeg-codec-step@0.6.12
-	cadmpeg-codec-usd@0.6.12
-	cadmpeg-container@0.6.12
-	cadmpeg-core@0.6.12
-	cadmpeg-ir@0.6.12
-	cadmpeg-measure@0.6.12
-	cadmpeg-registry@0.6.12
-	cadmpeg-tessellate@0.6.12
+	cadmpeg-codec-freecad@0.7.3
+	cadmpeg-codec-iges@0.7.3
+	cadmpeg-codec-rhino@0.7.3
+	cadmpeg-codec-step@0.7.3
+	cadmpeg-codec-usd@0.7.3
+	cadmpeg-container@0.7.3
+	cadmpeg-core@0.7.3
+	cadmpeg-derive@0.7.3
+	cadmpeg-ir@0.7.3
+	cadmpeg-measure@0.7.3
+	cadmpeg-registry@0.7.3
+	cadmpeg-tessellate@0.7.3
 	calloop-wayland-source@0.3.0
 	calloop-wayland-source@0.4.1
 	calloop@0.13.0
@@ -135,19 +136,19 @@ CRATES="
 	cpp_demangle@0.5.1
 	cpufeatures@0.2.17
 	cpufeatures@0.3.1
-	cranelift-assembler-x64-meta@0.135.9
-	cranelift-assembler-x64@0.135.9
-	cranelift-bforest@0.135.9
-	cranelift-bitset@0.135.9
-	cranelift-codegen-meta@0.135.9
-	cranelift-codegen-shared@0.135.9
-	cranelift-codegen@0.135.9
-	cranelift-control@0.135.9
-	cranelift-entity@0.135.9
-	cranelift-frontend@0.135.9
-	cranelift-isle@0.135.9
-	cranelift-native@0.135.9
-	cranelift-srcgen@0.135.9
+	cranelift-assembler-x64-meta@0.135.11
+	cranelift-assembler-x64@0.135.11
+	cranelift-bforest@0.135.11
+	cranelift-bitset@0.135.11
+	cranelift-codegen-meta@0.135.11
+	cranelift-codegen-shared@0.135.11
+	cranelift-codegen@0.135.11
+	cranelift-control@0.135.11
+	cranelift-entity@0.135.11
+	cranelift-frontend@0.135.11
+	cranelift-isle@0.135.11
+	cranelift-native@0.135.11
+	cranelift-srcgen@0.135.11
 	crc24@0.1.6
 	crc32fast@1.5.2
 	crossbeam-channel@0.5.17
@@ -177,6 +178,7 @@ CRATES="
 	derive_more-impl@2.1.1
 	derive_more@2.1.1
 	des@0.8.1
+	dhat@0.3.3
 	digest@0.10.7
 	digest@0.11.3
 	directories-next@2.0.0
@@ -348,6 +350,7 @@ CRATES="
 	minisign-verify@0.3.0
 	miniz_oxide@0.8.9
 	miniz_oxide@0.9.1
+	mintex@0.1.4
 	moxcms@0.8.1
 	muda@0.21.2
 	multiversion_no_op@1.0.0
@@ -408,7 +411,6 @@ CRATES="
 	opaque-debug@0.3.1
 	openssl-probe@0.2.1
 	orbclient@0.3.55
-	ordered-float@2.10.1
 	ordered-float@5.5.0
 	ordered-stream@0.2.0
 	os_pipe@1.2.3
@@ -455,8 +457,8 @@ CRATES="
 	proc-macro2@1.0.107
 	profiling@1.0.18
 	proptest@1.12.0
-	pulley-interpreter@48.0.9
-	pulley-macros@48.0.9
+	pulley-interpreter@48.0.11
+	pulley-macros@48.0.11
 	pxfm@0.1.30
 	quick-error@2.0.1
 	quick-xml@0.41.0
@@ -531,13 +533,12 @@ CRATES="
 	self_cell@1.3.0
 	semver@1.0.28
 	send_wrapper@0.6.0
-	serde-value@0.7.0
-	serde@1.0.229
+	serde@1.0.230
 	serde_bytes@0.11.19
-	serde_core@1.0.229
-	serde_derive@1.0.229
+	serde_core@1.0.230
+	serde_derive@1.0.230
 	serde_derive_internals@0.30.0
-	serde_json@1.0.151
+	serde_json@1.0.157
 	serde_path_to_error@0.1.20
 	serde_repr@0.1.21
 	serde_spanned@1.1.2
@@ -563,7 +564,7 @@ CRATES="
 	slotmap@1.1.1
 	smallvec@1.16.2
 	smartstring@1.0.1
-	smed-client@0.1.0
+	smed-client@0.2.1
 	smithay-client-toolkit@0.19.2
 	smithay-client-toolkit@0.20.0
 	smithay-clipboard@0.7.3
@@ -598,6 +599,7 @@ CRATES="
 	thiserror-impl@2.0.21
 	thiserror@1.0.69
 	thiserror@2.0.21
+	thousands@0.2.0
 	tiff@0.11.3
 	tiny-keccak@2.0.2
 	tiny-skia-path@0.12.0
@@ -663,20 +665,20 @@ CRATES="
 	wasmparser@0.254.2
 	wasmparser@0.263.0
 	wasmprinter@0.254.2
-	wasmtime-environ@48.0.9
-	wasmtime-internal-cache@48.0.9
-	wasmtime-internal-component-macro@48.0.9
-	wasmtime-internal-component-util@48.0.9
-	wasmtime-internal-core@48.0.9
-	wasmtime-internal-cranelift@48.0.9
-	wasmtime-internal-fiber@48.0.9
-	wasmtime-internal-jit-debug@48.0.9
-	wasmtime-internal-jit-icache-coherence@48.0.9
-	wasmtime-internal-unwinder@48.0.9
-	wasmtime-internal-versioned-export-macros@48.0.9
-	wasmtime-internal-winch@48.0.9
-	wasmtime-internal-wit-bindgen@48.0.9
-	wasmtime@48.0.9
+	wasmtime-environ@48.0.11
+	wasmtime-internal-cache@48.0.11
+	wasmtime-internal-component-macro@48.0.11
+	wasmtime-internal-component-util@48.0.11
+	wasmtime-internal-core@48.0.11
+	wasmtime-internal-cranelift@48.0.11
+	wasmtime-internal-fiber@48.0.11
+	wasmtime-internal-jit-debug@48.0.11
+	wasmtime-internal-jit-icache-coherence@48.0.11
+	wasmtime-internal-unwinder@48.0.11
+	wasmtime-internal-versioned-export-macros@48.0.11
+	wasmtime-internal-winch@48.0.11
+	wasmtime-internal-wit-bindgen@48.0.11
+	wasmtime@48.0.11
 	wast@263.0.0
 	wat@1.263.0
 	wayland-backend@0.3.17
@@ -709,7 +711,7 @@ CRATES="
 	winapi-util@0.1.11
 	winapi-x86_64-pc-windows-gnu@0.4.0
 	winapi@0.3.9
-	winch-codegen@48.0.9
+	winch-codegen@48.0.11
 	windows-collections@0.3.2
 	windows-core@0.62.2
 	windows-future@0.3.2
@@ -762,6 +764,7 @@ CRATES="
 	xkbcommon-dl@0.4.2
 	xkeysym@0.2.1
 	xml-rs@0.8.29
+	xmlparser@0.13.6
 	yoke-derive@0.8.2
 	yoke@0.8.3
 	zbus-lockstep-macros@0.5.2
@@ -820,7 +823,7 @@ SRC_URI="
 LICENSE="|| ( Apache-2.0 MIT ) SolidCraft-Brand OFL-1.1"
 # Dependent crate licenses
 LICENSE+="
-	0BSD Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD BSD-2 Boost-1.0
+	0BSD Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD-2 BSD Boost-1.0
 	CC0-1.0 CDLA-Permissive-2.0 ISC MIT MPL-2.0 Unicode-3.0 ZLIB
 "
 SLOT="0"
@@ -857,19 +860,32 @@ QA_FLAGS_IGNORED="usr/bin/${PN} usr/bin/${PN}-cli"
 src_configure() {
 	# Upstream defaults, minus the anonymous usage statistics unless asked for
 	# (USE=-telemetry compiles out the counter, the notice and the endpoint).
+	# The app links the CLI in and forwards these to it.
 	local myfeatures=(
 		${PN}/bundled-render-library
+		${PN}/cadir
+		${PN}/mesh-convert
 		${PN}/profile
 		${PN}/raytrace-cpu
-		${PN}-cli/profile
-		${PN}-cli/raytrace-cpu
+		${PN}/solidcore
 		$(usev telemetry ${PN}/usage-stats)
 	)
-	cargo_src_configure --no-default-features -p ${PN} -p ${PN}-cli
+	# As upstream's deb/rpm: solidcraft-cli is a small launcher that runs
+	# the app with --cli, so only one copy of the engine gets built.
+	cargo_src_configure --no-default-features -p ${PN} -p ${PN}-cli \
+		--bin ${PN} --bin ${PN}-cli-bundle
+}
+
+src_compile() {
+	# Portage strips anyway; the release profile's line tables only cost
+	# build time and disk (upstream's package.sh drops them the same way)
+	local -x CARGO_PROFILE_RELEASE_DEBUG=false
+	cargo_src_compile
 }
 
 src_install() {
-	dobin "$(cargo_target_dir)"/{${PN},${PN}-cli}
+	dobin "$(cargo_target_dir)"/${PN}
+	newbin "$(cargo_target_dir)"/${PN}-cli-bundle ${PN}-cli
 
 	local app_id="io.tangencylabs.${PN}"
 	local linux="assets/platforms/linux"
@@ -890,6 +906,8 @@ src_install() {
 
 	insinto /usr/share/icons
 	doins -r assets/icons/app/linux/exports/hicolor
+	# Document icons of the .scprt/.scasm/.scdwg/.scdwgt MIME types
+	doins -r assets/icons/documents/linux/exports/hicolor
 
 	# Portage handles updates: switch off the in-app update check
 	# system-wide (managed policy, shown as set by the organization)
