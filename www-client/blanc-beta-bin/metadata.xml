@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>hossie@hossie.de</email>
+		<name>Daniel Augustin</name>
+	</maintainer>
+	<longdescription>
+		Blanc Beta is the Chromium-based preview of the Blanc browser, with a
+		minimal Island interface, built-in ad and tracker blocking and private
+		tabs. This package repackages the upstream Debian package into
+		/opt/bnfy/blanc-beta. It installs beside the Electron-based regular
+		Blanc and keeps its own profile in ~/.config/blanc-beta.
+	</longdescription>
+	<use>
+		<flag name="qt6">Install the Qt6 shim library for Qt6 desktop integration</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">bnfy/blanc</remote-id>
+		<bugs-to>https://github.com/bnfy/blanc/issues</bugs-to>
+	</upstream>
+</pkgmetadata>
