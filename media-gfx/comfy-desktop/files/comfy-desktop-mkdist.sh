@@ -26,7 +26,7 @@
 #         (upload to https://files.hossie.de/gentoo/)
 set -euo pipefail
 
-PV_DEFAULT="1.2.5"
+PV_DEFAULT="1.3.0"
 NODE_IMAGE="docker.io/library/node:24.22.3-bookworm"
 PNPM_VERSION="10.28.1"
 
