@@ -21,20 +21,20 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 
-# six and python-dateutil were dropped from the core deps after 7.29;
-# dateutil is now test-only.
+# 8.x dropped backoff (retries are built in) and added urllib3.
 RDEPEND="
-	dev-python/backoff[${PYTHON_USEDEP}]
 	dev-python/distro[${PYTHON_USEDEP}]
-	dev-python/requests[${PYTHON_USEDEP}]
+	>=dev-python/requests-2.32.4[${PYTHON_USEDEP}]
+	<dev-python/requests-3[${PYTHON_USEDEP}]
 	dev-python/typing-extensions[${PYTHON_USEDEP}]
+	dev-python/urllib3[${PYTHON_USEDEP}]
 "
-DEPEND="${RDEPEND}"
 BDEPEND="
 	test? (
-		${RDEPEND}
 		dev-python/django[${PYTHON_USEDEP}]
 		dev-python/freezegun[${PYTHON_USEDEP}]
+		dev-python/httpx[${PYTHON_USEDEP}]
+		dev-python/jsonschema[${PYTHON_USEDEP}]
 		dev-python/opentelemetry-sdk[${PYTHON_USEDEP}]
 		dev-python/parameterized[${PYTHON_USEDEP}]
 		dev-python/pydantic[${PYTHON_USEDEP}]
@@ -45,19 +45,21 @@ BDEPEND="
 
 EPYTEST_DESELECT=(
 	"posthog/test/test_consumer.py::TestConsumer::test_message_only_error_logs_include_posthog_prefix"
-	"posthog/test/test_consumer.py::TestConsumer::test_request"
 	"posthog/test/test_consumer.py::TestConsumer::test_upload"
 	"posthog/test/test_exception_capture.py::test_excepthook"
 	"posthog/test/test_feature_flags.py::TestLocalEvaluation::test_load_feature_flags_wrong_key"
-	"posthog/test/test_request.py::TestRequests::test_should_not_timeout"
-	"posthog/test/test_request.py::TestRequests::test_should_timeout"
-	"posthog/test/test_request.py::TestRequests::test_valid_request"
 )
 
-# mcp tests need dev-python/{mcp,fastmcp} which are not in ::gentoo
+# - ai/, mcp/: need LLM SDKs and dev-python/{mcp,fastmcp}
+# - integrations/: need celery and opentelemetry-instrumentation-*
+# - gevent, griffe2md and otel metrics autocapture are not in ::gentoo
 EPYTEST_IGNORE=(
 	posthog/test/ai/
+	posthog/test/integrations/
 	posthog/test/mcp/
+	posthog/test/test_gevent_compat.py
+	posthog/test/test_metrics_autocapture.py
+	posthog/test/test_reference_markdown.py
 )
 
 EPYTEST_PLUGINS=( pytest-asyncio pytest-bdd )
