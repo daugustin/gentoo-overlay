@@ -22,23 +22,35 @@ LICENSE="GPL-3"
 SLOT="0"
 KEYWORDS="~amd64"
 
-# - mixpanel is pinned <5 upstream (5.x pulls pydantic; upstream avoids
-#   it for a Windows DLL issue). Package 4.10.1, the last 4.x.
+# - Upstream pins mixpanel<5 and posthog<8. Both majors were checked
+#   against comfy_cli/tracking.py: the Mixpanel/Consumer and Posthog
+#   constructor kwargs, capture()/track()/flush() and the atexit hook
+#   names comfy-cli unregisters are unchanged, and t.comfy.org proxies
+#   posthog 8's /i/v1 capture endpoint. The mixpanel pin is a Windows
+#   pydantic-core DLL workaround (and 5.6 no longer pulls pydantic).
+#   The pins are relaxed in src_prepare so installed metadata matches.
+#   https://github.com/Comfy-Org/comfy-cli/pull/1185
+# - typer<0.29 is a real break (upstream PR #1156), keep it.
+# - semver~=3.0.2 is ignored; ::gentoo only has 3.1+.
 # - uv and ruff are genuine runtime deps: comfy-cli shells out to both
 #   binaries (uv for its DependencyCompiler, ruff to format generated
 #   code). dev-python/uv and dev-util/ruff provide the executables. If
 #   a future version queries their pip dist-info via importlib.metadata
 #   this will need revisiting.
 RDEPEND="
+	>=dev-python/blake3-1.0.9[${PYTHON_USEDEP}]
+	>=dev-python/certifi-2024.7.4[${PYTHON_USEDEP}]
 	>=dev-python/charset-normalizer-3[${PYTHON_USEDEP}]
+	>=dev-python/comfy-sdk-0.6.0[${PYTHON_USEDEP}]
 	dev-python/cookiecutter[${PYTHON_USEDEP}]
 	>=dev-python/gitpython-3.1.50[${PYTHON_USEDEP}]
 	dev-python/httpx[${PYTHON_USEDEP}]
-	<dev-python/mixpanel-5[${PYTHON_USEDEP}]
+	dev-python/imageio-ffmpeg[${PYTHON_USEDEP}]
+	>=dev-python/mixpanel-5[${PYTHON_USEDEP}]
 	dev-python/packaging[${PYTHON_USEDEP}]
 	dev-python/pathspec[${PYTHON_USEDEP}]
-	>=dev-python/posthog-6[${PYTHON_USEDEP}]
-	<dev-python/posthog-8[${PYTHON_USEDEP}]
+	>=dev-python/posthog-8[${PYTHON_USEDEP}]
+	<dev-python/posthog-9[${PYTHON_USEDEP}]
 	>=dev-python/psutil-6[${PYTHON_USEDEP}]
 	dev-python/pyyaml[${PYTHON_USEDEP}]
 	dev-python/questionary[${PYTHON_USEDEP}]
@@ -48,6 +60,7 @@ RDEPEND="
 	>=dev-python/tomlkit-0.13[${PYTHON_USEDEP}]
 	<dev-python/tomlkit-0.16[${PYTHON_USEDEP}]
 	>=dev-python/typer-0.12.5[${PYTHON_USEDEP}]
+	<dev-python/typer-0.29[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.7[${PYTHON_USEDEP}]
 	>=dev-python/uv-0.11.15
 	dev-python/websocket-client[${PYTHON_USEDEP}]
@@ -57,6 +70,14 @@ RDEPEND="
 # Test suite exists (pytest) but several tests hit the network / git;
 # deselect as needed once you run FEATURES=test.
 distutils_enable_tests pytest
+
+src_prepare() {
+	distutils-r1_src_prepare
+	sed -i -e 's/"mixpanel<5"/"mixpanel"/' \
+		-e 's/"posthog>=6,<8"/"posthog>=6,<9"/' pyproject.toml || die
+	grep -q '"mixpanel"' pyproject.toml || die "mixpanel pin not relaxed"
+	grep -q '"posthog>=6,<9"' pyproject.toml || die "posthog pin not relaxed"
+}
 
 pkg_postinst() {
 	elog "comfy-cli sends anonymous usage analytics (mixpanel/posthog)."
