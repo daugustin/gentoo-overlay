@@ -518,6 +518,18 @@ MY_PN=claude-desktop
 # patch set lets Remote Control and custom models coexist (one side per
 # Code session, plus an opt-in "Prefer Remote Control in new sessions"
 # switch); all of it runs inside the app.
+#
+# 19.28495.1_p3 packages upstream's -3 (skipping -1 and -2; -2's tarball is
+# byte-identical to -3's). Electron stays at 45.7.0. File list and modes are
+# identical to 19.9903.1-5; the rebuilt Electron binary, native binding,
+# github-mcp-server, disclaimer and cowork-linux-helper keep their NEEDED
+# sets and glibc floors. The launcher, MIME package, udev rules, icons and
+# copyright are byte-identical, so the sed anchor below still matches once,
+# and the app.asar OVMF probe list still lacks OvmfX64, so the seed stays.
+# The patch sets re-fit the patches to the new bundle, drop
+# fix_focus_follows_mouse_raise (absorbed upstream), give the new second
+# Claude window the configured title bar mode and let a top-level customCss
+# apply without an active theme; all of it runs inside the app.
 MY_TAG="v${MY_PV}${MY_PR:+-${MY_PR}}"
 SRC_URI="https://github.com/patrickjaja/claude-desktop-extra/releases/download/${MY_TAG}/${MY_PN}-${MY_PV}-${MY_PR:-1}-linux.tar.gz"
 
