@@ -530,6 +530,16 @@ MY_PN=claude-desktop
 # fix_focus_follows_mouse_raise (absorbed upstream), give the new second
 # Claude window the configured title bar mode and let a top-level customCss
 # apply without an active theme; all of it runs inside the app.
+#
+# 19.28495.1_p5 packages upstream's -5 (skipping -4). Only app.asar is
+# rebuilt; file list, modes, ELF NEEDED sets, glibc floors, launcher, MIME
+# package, udev rules, icons and copyright are byte-identical to -3, so the
+# sed anchor below still matches once, and the app.asar OVMF probe list
+# still lacks OvmfX64, so the seed stays. The patch set fixes the Extra
+# settings pages inside the new grid Settings dialog, loads the Jira page and
+# theme picker in their own in-memory session (upstream's uiSchemesLatched
+# filter blocked file:// pages) and adds an opt-in System section in the
+# Code side panel that reads /proc and /sys; all of it runs inside the app.
 MY_TAG="v${MY_PV}${MY_PR:+-${MY_PR}}"
 SRC_URI="https://github.com/patrickjaja/claude-desktop-extra/releases/download/${MY_TAG}/${MY_PN}-${MY_PV}-${MY_PR:-1}-linux.tar.gz"
 
