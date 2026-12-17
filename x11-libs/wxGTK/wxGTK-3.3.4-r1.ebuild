@@ -20,10 +20,10 @@ LICENSE="wxWinLL-3 GPL-2 doc? ( wxWinFDL-3 )"
 # 3.3 is a development branch: every release bumps the soname
 SLOT="${WXRELEASE}/${PV}"
 KEYWORDS="~amd64"
-IUSE="+X appindicator curl doc debug keyring gstreamer libnotify +lzma opengl pch sdl +spell test tiff wayland webkit"
+IUSE="+X appindicator curl doc debug egl keyring gstreamer libnotify +lzma opengl pch sdl +spell test tiff wayland webkit"
 REQUIRED_USE="
 	test? ( tiff ) tiff? ( X ) spell? ( X ) keyring? ( X )
-	appindicator? ( X )
+	appindicator? ( X ) egl? ( opengl )
 "
 RESTRICT="!test? ( test )"
 
@@ -59,6 +59,7 @@ RDEPEND="
 		libnotify? ( x11-libs/libnotify[${MULTILIB_USEDEP}] )
 		opengl? (
 			virtual/opengl[${MULTILIB_USEDEP}]
+			egl? ( media-libs/libglvnd[${MULTILIB_USEDEP}] )
 			wayland? ( dev-libs/wayland )
 		)
 		spell? ( app-text/gspell:= )
@@ -122,15 +123,6 @@ multilib_src_configure() {
 		--libdir='${prefix}'/$(get_libdir)
 	)
 
-	# By default, we build with the GLX GLCanvas because some software like
-	# PrusaSlicer does not support EGL:
-	#
-	# https://github.com/prusa3d/PrusaSlicer/issues/9774 .
-	#
-	# Check that the macro wxUSE_GLCANVAS_EGL is set to 1.
-	#
-	myeconfargs+=( "--disable-glcanvasegl" )
-
 	# debug in >=2.9
 	# there is no longer separate debug libraries (gtk2ud)
 	# wxDEBUG_LEVEL=1 is the default and we will leave it enabled
@@ -159,6 +151,10 @@ multilib_src_configure() {
 		$(multilib_native_use_with appindicator)
 		$(use_with libnotify)
 		$(use_with opengl)
+		# EGL backend of wxGLCanvas, needed for OpenGL under Wayland;
+		# PrusaSlicer 3 requires it (wxHAS_EGL). Without egl.pc it
+		# silently falls back to GLX only, so it is not automagic.
+		$(use_enable egl glcanvasegl)
 		$(use_with tiff libtiff sys)
 		$(use_enable keyring secretstore)
 		$(use_enable spell spellcheck)

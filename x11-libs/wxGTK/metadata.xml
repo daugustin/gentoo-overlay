@@ -15,6 +15,10 @@
 			Use <pkg>dev-libs/libayatana-appindicator</pkg> for wxTaskBarIcon,
 			required for tray icons under Wayland.
 		</flag>
+		<flag name="egl">
+			Build the EGL backend of wxGLCanvas, required for OpenGL windows
+			under Wayland and by <pkg>media-gfx/prusaslicer</pkg> 3.
+		</flag>
 		<flag name="gstreamer">
 			Enable the wxMediaCtrl class for playing audio and video through
 			gstreamer.
