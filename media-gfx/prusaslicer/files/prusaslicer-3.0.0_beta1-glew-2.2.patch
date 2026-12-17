@@ -1,0 +1,22 @@
+Build with GLEW 2.2, the latest in ::gentoo: glewContextInit() is only
+exported since GLEW 2.3. Upstream switched to it because glewInit() fails
+on EGL contexts (wxGLCanvas on Wayland) while looking up GLX extensions,
+after it already loaded the core and extension entry points.
+
+diff --git a/src/slic3r-platform-wx/src/Slic3r/App/Platform/WX/WXRenderCanvas.cpp b/src/slic3r-platform-wx/src/Slic3r/App/Platform/WX/WXRenderCanvas.cpp
+--- a/src/slic3r-platform-wx/src/Slic3r/App/Platform/WX/WXRenderCanvas.cpp	2026-12-17 23:56:10.563904819 +0100
++++ b/src/slic3r-platform-wx/src/Slic3r/App/Platform/WX/WXRenderCanvas.cpp	2026-12-17 23:56:10.574014135 +0100
+@@ -455,8 +455,11 @@
+ 
+ void WXRenderCanvas::init()
+ {
+-    const auto err = glewContextInit();
+-    if (err != GLEW_NO_ERROR) {
++    // glewContextInit() is only exported since GLEW 2.3. glewInit() loads
++    // the same GL entry points first and then fails with
++    // GLEW_ERROR_NO_GLX_DISPLAY when the context is not a GLX one (EGL).
++    const auto err = glewInit();
++    if (err != GLEW_NO_ERROR && err != GLEW_ERROR_NO_GLX_DISPLAY) {
+         throw PlatformError(std::string("GLEW init failed with code ") + std::to_string(err));
+     }
+ 
