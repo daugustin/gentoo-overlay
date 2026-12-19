@@ -551,6 +551,14 @@ MY_PN=claude-desktop
 # set re-fits Computer Use and custom models to the new bundle and follows
 # upstream's move of its bundled pages to claude-ui://bundle; all of it runs
 # inside the app.
+#
+# 19.39161.4 packages upstream's first release of Anthropic's 19.39161.4,
+# with the patch set unchanged from 19.39161.1. Electron stays at 45.7.0.
+# Only the Electron binary, app.asar, ion-dist.asar, the native binding and
+# smol-bin.x64.img are rebuilt; file list, modes, ELF NEEDED sets, glibc
+# floors, launcher, MIME package, udev rules, icons and copyright are
+# identical to 19.39161.1, so the sed anchor below still matches once, and
+# the app.asar OVMF probe list still lacks OvmfX64, so the seed stays.
 MY_TAG="v${MY_PV}${MY_PR:+-${MY_PR}}"
 SRC_URI="https://github.com/patrickjaja/claude-desktop-extra/releases/download/${MY_TAG}/${MY_PN}-${MY_PV}-${MY_PR:-1}-linux.tar.gz"
 
