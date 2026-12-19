@@ -30,7 +30,10 @@ KEYWORDS="~amd64"
 #   pydantic-core DLL workaround (and 5.6 no longer pulls pydantic).
 #   The pins are relaxed in src_prepare so installed metadata matches.
 #   https://github.com/Comfy-Org/comfy-cli/pull/1185
-# - typer<0.29 is a real break (upstream PR #1156), keep it.
+# - typer<0.29 (upstream PR #1156) is relaxed too: PR #1157 (in 1.30.0+)
+#   makes help_json.py read typer 0.29's type_descriptor, and the v1.32.0
+#   release commit passes the full suite on typer 0.29.3 in upstream's
+#   newest-typer CI lane. Upstream only kept the cap out of caution.
 # - semver~=3.0.2 is ignored; ::gentoo only has 3.1+.
 # - uv and ruff are genuine runtime deps: comfy-cli shells out to both
 #   binaries (uv for its DependencyCompiler, ruff to format generated
@@ -60,7 +63,6 @@ RDEPEND="
 	>=dev-python/tomlkit-0.13[${PYTHON_USEDEP}]
 	<dev-python/tomlkit-0.16[${PYTHON_USEDEP}]
 	>=dev-python/typer-0.12.5[${PYTHON_USEDEP}]
-	<dev-python/typer-0.29[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.7[${PYTHON_USEDEP}]
 	>=dev-python/uv-0.11.15
 	dev-python/websocket-client[${PYTHON_USEDEP}]
@@ -74,9 +76,11 @@ distutils_enable_tests pytest
 src_prepare() {
 	distutils-r1_src_prepare
 	sed -i -e 's/"mixpanel<5"/"mixpanel"/' \
-		-e 's/"posthog>=6,<8"/"posthog>=6,<9"/' pyproject.toml || die
+		-e 's/"posthog>=6,<8"/"posthog>=6,<9"/' \
+		-e 's/"typer>=0.12.5,<0.29"/"typer>=0.12.5"/' pyproject.toml || die
 	grep -q '"mixpanel"' pyproject.toml || die "mixpanel pin not relaxed"
 	grep -q '"posthog>=6,<9"' pyproject.toml || die "posthog pin not relaxed"
+	grep -q '"typer>=0.12.5"' pyproject.toml || die "typer pin not relaxed"
 }
 
 pkg_postinst() {
