@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>hossie@hossie.de</email>
+		<name>Daniel Augustin</name>
+	</maintainer>
+	<longdescription>
+		OrcaSlicer is an open source slicer for FDM printers, based on Bambu Studio, which in turn is based on
+		PrusaSlicer. It supports Bambu Lab, Prusa, Voron, VzBot, RatRig, Creality and many other printers, and
+		includes calibration tools, a parametric Design (CAD) tab and Python plugins.
+	</longdescription>
+	<use>
+		<flag name="spacenav">Read 3D mice through the spacenavd daemon via <pkg>dev-libs/libspnav</pkg>; without it they are read directly through hidraw</flag>
+	</use>
+	<upstream>
+		<bugs-to>https://github.com/OrcaSlicer/OrcaSlicer/issues</bugs-to>
+		<doc>https://www.orcaslicer.com/wiki/</doc>
+		<remote-id type="github">OrcaSlicer/OrcaSlicer</remote-id>
+	</upstream>
+</pkgmetadata>

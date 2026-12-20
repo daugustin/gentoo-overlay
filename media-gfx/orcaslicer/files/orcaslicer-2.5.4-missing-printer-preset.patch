@@ -1,0 +1,17 @@
+diff -ruN a/src/slic3r/GUI/Plater.cpp b/src/slic3r/GUI/Plater.cpp
+--- a/src/slic3r/GUI/Plater.cpp	2026-12-14 04:58:44.000000000 +0100
++++ b/src/slic3r/GUI/Plater.cpp	2026-12-20 23:16:56.640026666 +0100
+@@ -13036,8 +13036,11 @@
+             if (combo->is_selected_printer_model()) {
+                 auto preset = wxGetApp().preset_bundle->get_similar_printer_preset(preset_name, {});
+                 if (preset == nullptr) {
+-                    MessageDialog dlg(this->sidebar, "", "");
+-                    dlg.ShowModal();
++                    // No system preset for this printer model: upstream showed an
++                    // empty dialog and then dereferenced nullptr. Keep the current
++                    // printer and reset the combo box to it.
++                    combo->update();
++                    return;
+                 }
+                 preset->is_visible = true; // force visible
+                 preset_name = preset->name;

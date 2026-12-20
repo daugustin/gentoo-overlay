@@ -1,0 +1,44 @@
+diff -ruN a/src/slic3r/GUI/GUI_Init.cpp b/src/slic3r/GUI/GUI_Init.cpp
+--- a/src/slic3r/GUI/GUI_Init.cpp	2026-12-14 04:58:44.000000000 +0100
++++ b/src/slic3r/GUI/GUI_Init.cpp	2026-12-20 22:31:30.634513090 +0100
+@@ -61,6 +61,9 @@
+         //}
+ 
+ //      gui->autosave = m_config.opt_string("autosave");
++        // What the main() of wxIMPLEMENT_APP would do: OrcaSlicer ships wx built
++        // with wxDEBUG_LEVEL=0, a system wx has assertions that abort the app.
++        wxDISABLE_DEBUG_SUPPORT();
+         GUI::GUI_App::SetInstance(gui);
+         gui->init_params = &params;
+ #ifdef __APPLE__
+diff -ruN a/src/slic3r/GUI/GUI_ObjectTable.cpp b/src/slic3r/GUI/GUI_ObjectTable.cpp
+--- a/src/slic3r/GUI/GUI_ObjectTable.cpp	2026-12-14 04:58:44.000000000 +0100
++++ b/src/slic3r/GUI/GUI_ObjectTable.cpp	2026-12-20 21:07:03.597179019 +0100
+@@ -235,7 +235,11 @@
+ 
+ void GridCellFilamentsEditor::OnComboCloseUp(wxCommandEvent& evt)
+ {
++#if wxCHECK_VERSION(3, 3, 4)
++    wxGridCellChoiceEditor::DismissEditor();
++#else
+     wxGridCellChoiceEditor::OnComboCloseUp(evt);
++#endif
+ }
+ 
+ void GridCellFilamentsEditor::BeginEdit(int row, int col, wxGrid* grid)
+@@ -449,7 +453,14 @@
+     wxGridCellChoiceEditor::SetSize(rect);
+ }
+ 
+-void GridCellChoiceEditor::OnComboCloseUp(wxCommandEvent &evt) { wxGridCellChoiceEditor::OnComboCloseUp(evt); }
++void GridCellChoiceEditor::OnComboCloseUp(wxCommandEvent &evt)
++{
++#if wxCHECK_VERSION(3, 3, 4)
++    wxGridCellChoiceEditor::DismissEditor();
++#else
++    wxGridCellChoiceEditor::OnComboCloseUp(evt);
++#endif
++}
+ 
+ void GridCellChoiceEditor::BeginEdit(int row, int col, wxGrid *grid)
+ {

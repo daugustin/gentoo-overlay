@@ -1,0 +1,32 @@
+diff -ruN a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt	2026-12-20 19:38:42.141169479 +0100
++++ b/CMakeLists.txt	2026-12-20 21:47:53.249165805 +0100
+@@ -763,7 +763,7 @@
+   cmake_policy(SET CMP0167 NEW)
+ endif()
+ set(Boost_NO_SYSTEM_PATHS TRUE)
+-find_package(Boost 1.83.0 REQUIRED COMPONENTS system filesystem thread log log_setup locale regex chrono atomic date_time iostreams program_options nowide)
++find_package(Boost 1.83.0 REQUIRED COMPONENTS filesystem thread log log_setup locale regex chrono atomic date_time iostreams program_options nowide)
+ 
+ # Find and configure Eigen3
+ find_package(Eigen3 REQUIRED)
+diff -ruN a/src/slic3r/Utils/TCPConsole.cpp b/src/slic3r/Utils/TCPConsole.cpp
+--- a/src/slic3r/Utils/TCPConsole.cpp	2026-12-14 04:58:44.000000000 +0100
++++ b/src/slic3r/Utils/TCPConsole.cpp	2026-12-20 21:47:34.534290623 +0100
+@@ -1,6 +1,7 @@
+ #include <boost/algorithm/string/trim.hpp>
+ #include <boost/algorithm/string/case_conv.hpp>
+ #include <boost/asio/buffer.hpp>
++#include <boost/asio/connect.hpp>
+ #include <boost/asio/error.hpp>
+ #include <boost/asio/io_context.hpp>
+ #include <boost/asio/read_until.hpp>
+@@ -172,7 +173,7 @@
+ 
+         auto endpoints = m_resolver.resolve(m_host_name, m_port_name);
+ 
+-        m_socket.async_connect(endpoints->endpoint(),
++        boost::asio::async_connect(m_socket, endpoints,
+             boost::bind(&TCPConsole::handle_connect, this, boost::placeholders::_1)
+         );
+ 
