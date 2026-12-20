@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>hossie@hossie.de</email>
+		<name>Daniel Augustin</name>
+	</maintainer>
+	<use>
+		<flag name="media">Enable media transport (SRTP) via <pkg>net-libs/libsrtp</pkg></flag>
+		<flag name="websocket">Enable WebSocket client and server support</flag>
+	</use>
+	<upstream>
+		<bugs-to>https://github.com/paullouisageneau/libdatachannel/issues</bugs-to>
+		<remote-id type="github">paullouisageneau/libdatachannel</remote-id>
+	</upstream>
+</pkgmetadata>
