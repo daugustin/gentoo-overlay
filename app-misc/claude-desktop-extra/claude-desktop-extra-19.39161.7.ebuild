@@ -559,6 +559,15 @@ MY_PN=claude-desktop
 # floors, launcher, MIME package, udev rules, icons and copyright are
 # identical to 19.39161.1, so the sed anchor below still matches once, and
 # the app.asar OVMF probe list still lacks OvmfX64, so the seed stays.
+#
+# 19.39161.7 packages upstream's first release of Anthropic's 19.39161.7
+# (skipping 19.39161.4-2, whose tarball is byte-identical to -1; only
+# upstream's Nix package changed), with the patch set unchanged from
+# 19.39161.4. Only app.asar, ion-dist.asar and smol-bin.x64.img are rebuilt;
+# the Electron binary (45.7.0) and every other ELF file, the file list and
+# modes, launcher, MIME package, udev rules, icons and copyright are
+# byte-identical to 19.39161.4, so the sed anchor below still matches once,
+# and the app.asar OVMF probe list still lacks OvmfX64, so the seed stays.
 MY_TAG="v${MY_PV}${MY_PR:+-${MY_PR}}"
 SRC_URI="https://github.com/patrickjaja/claude-desktop-extra/releases/download/${MY_TAG}/${MY_PN}-${MY_PV}-${MY_PR:-1}-linux.tar.gz"
 
