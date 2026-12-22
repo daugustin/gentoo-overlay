@@ -568,6 +568,21 @@ MY_PN=claude-desktop
 # modes, launcher, MIME package, udev rules, icons and copyright are
 # byte-identical to 19.39161.4, so the sed anchor below still matches once,
 # and the app.asar OVMF probe list still lacks OvmfX64, so the seed stays.
+#
+# 19.39161.7_p3 packages upstream's -3 (skipping -2, whose tarball differs
+# from -3 only in app.asar). Electron stays at 45.7.0. File list and modes
+# are identical to -1; only app.asar, the launcher and the statically linked
+# wlroots-bridge and x11-bridge plus kwin-portal-bridge are rebuilt, and
+# kwin-portal-bridge keeps its NEEDED set and GLIBC_2.39 floor. MIME
+# package, udev rules, icons and copyright are byte-identical. The launcher
+# only gains a Quick write section in --diagnose (bash coproc and coreutils'
+# timeout), so the sed anchor below still matches once, and the app.asar
+# OVMF probe list still lacks OvmfX64, so the seed stays. The patch sets
+# bring Anthropic's Quick write (dictation) to Wayland on sway, Hyprland and
+# KDE Plasma 6.6+ through the bundled bridges -- no new host tool; on KDE
+# the bridge drives XWayland, which Plasma Wayland sessions already have --
+# and fix the transparent window's headers and Duet panes; all of it runs
+# inside the app.
 MY_TAG="v${MY_PV}${MY_PR:+-${MY_PR}}"
 SRC_URI="https://github.com/patrickjaja/claude-desktop-extra/releases/download/${MY_TAG}/${MY_PN}-${MY_PV}-${MY_PR:-1}-linux.tar.gz"
 
