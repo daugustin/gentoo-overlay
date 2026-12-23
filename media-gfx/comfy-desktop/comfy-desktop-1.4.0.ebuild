@@ -33,13 +33,15 @@ KEYWORDS="-* ~amd64"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 RESTRICT="bindist mirror strip test"
 
-# Upstream bundles a python-build-standalone CPython 3.13 with pygit2 as
-# resources/bootstrap-python, used only to run resources/lib/git_operations.py
-# (clone/fetch/tag queries for ComfyUI and custom nodes). The dist tarball
-# leaves it out and src_install points the same path at the system
-# interpreter instead; the script is plain Python 3 and handles old and new
-# pygit2 enum APIs. ComfyUI itself never uses this interpreter: every install
-# the app creates downloads its own relocatable Python + PyTorch environment.
+# Upstream bundles a python-build-standalone CPython 3.13 with pygit2 and uv
+# as resources/bootstrap-python. It runs resources/lib/git_operations.py
+# (clone/fetch/tag queries for ComfyUI and custom nodes), and since 1.4.0 its
+# uv creates a small numpy venv in the user's cache for the template search
+# (resources/lib/fta-sidecar.pyz). The dist tarball leaves it out and
+# src_install points the same paths at the system python and uv instead; the
+# scripts are plain Python 3 and handle old and new pygit2 enum APIs. ComfyUI
+# itself never uses this interpreter: every install the app creates downloads
+# its own relocatable Python + PyTorch environment.
 # dev-vcs/git is the app's own fallback when pygit2 cannot authenticate
 # (e.g. a gitconfig rewriting GitHub HTTPS to SSH).
 RDEPEND="
@@ -47,6 +49,7 @@ RDEPEND="
 	$(python_gen_cond_dep '
 		dev-python/pygit2[${PYTHON_USEDEP}]
 	')
+	dev-python/uv
 	>=app-accessibility/at-spi2-core-2.46.0:2
 	app-misc/ca-certificates
 	dev-libs/expat
@@ -98,17 +101,23 @@ src_install() {
 	[[ -f ${ED}${lib}/git_operations.py && -f ${ED}${lib}/pygit2_compat.py ]] \
 		|| die "resources/lib layout changed"
 	dosym "${PYTHON}" "${destdir}/resources/bootstrap-python/bin/python3"
+
+	# bootstrapUvExecutable() looks only here, never in PATH; without it the
+	# template search silently stays unavailable.
+	[[ -f ${ED}${lib}/fta-sidecar.pyz ]] || die "template search sidecar missing"
+	dosym -r /usr/bin/uv "${destdir}/resources/bootstrap-python/bin/uv"
 	python_optimize "${ED}${lib}"
 
 	dosym "${destdir}/comfyui-desktop-2" "/usr/bin/${PN}"
 
-	# Same identity as upstream's .deb: icon name, comfy:// handler and the
-	# WM_CLASS Electron derives from productName.
+	# Same identity as upstream's .deb: icon name, comfy:// handler, the
+	# "Comfy" display name (since 1.4.0) and the WM_CLASS Electron derives
+	# from productName, which is still "Comfy Desktop".
 	newicon -s 512 "${S}/comfy-desktop.png" comfyui-desktop-2.png
 	make_desktop_entry --eapi9 "${PN}" \
 		-a "%U" \
 		-d comfyui-desktop-2 \
-		-n "Comfy Desktop" \
+		-n "Comfy" \
 		-i comfyui-desktop-2 \
 		-c "AudioVideo;Graphics;3DGraphics;" \
 		-e "MimeType=x-scheme-handler/comfy;" \
@@ -123,8 +132,8 @@ pkg_postinst() {
 	elog "Every ComfyUI install created in the app downloads its own"
 	elog "self-contained environment (currently CPython 3.13 plus PyTorch for"
 	elog "NVIDIA, AMD ROCm or Intel XPU, 2-9 GB) into the directory chosen in"
-	elog "the app. The system ${EPYTHON} with pygit2 only runs the app's git"
-	elog "helper."
+	elog "the app. The system ${EPYTHON} only runs the app's git helper and"
+	elog "the template search."
 	elog
 	elog "Telemetry (PostHog, Datadog RUM) is opt-in on the first-run consent"
 	elog "screen and can be turned off later under Settings -> Telemetry."

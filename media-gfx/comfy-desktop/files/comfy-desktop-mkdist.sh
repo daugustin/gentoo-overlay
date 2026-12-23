@@ -11,10 +11,10 @@
 # What differs from upstream's own Linux .deb / AppImage (built by ToDesktop):
 #   * Built from the git tag by electron-builder (--dir), no ToDesktop.
 #   * No bundled bootstrap Python. Upstream ships a python-build-standalone
-#     CPython + pygit2 + uv under resources/bootstrap-python only to run
-#     lib/git_operations.py; the ebuild points resources/bootstrap-python/
-#     bin/python3 at the system interpreter with dev-python/pygit2 instead
-#     (the bundled uv is never used at runtime).
+#     CPython + pygit2 + uv under resources/bootstrap-python to run
+#     lib/git_operations.py and to create the template search venv; the
+#     ebuild points resources/bootstrap-python/bin/{python3,uv} at the
+#     system interpreter (with dev-python/pygit2) and dev-python/uv instead.
 #   * Foreign-platform binaries (7zip-bin for mac/win/arm, node-pty
 #     prebuilds for other OSes) are pruned.
 #
@@ -26,7 +26,7 @@
 #         (upload to https://files.hossie.de/gentoo/)
 set -euo pipefail
 
-PV_DEFAULT="1.3.0"
+PV_DEFAULT="1.4.0"
 NODE_IMAGE="docker.io/library/node:24.22.3-bookworm"
 PNPM_VERSION="10.28.1"
 
@@ -87,7 +87,8 @@ pnpm exec electron-builder --linux dir --x64 --publish never
 
 APP="${SRC}/dist/linux-unpacked"
 [[ -x ${APP}/comfyui-desktop-2 && -f ${APP}/resources/app.asar \
-	&& -f ${APP}/resources/lib/git_operations.py ]] \
+	&& -f ${APP}/resources/lib/git_operations.py \
+	&& -s ${APP}/resources/lib/fta-sidecar.pyz ]] \
 	|| { echo "unexpected linux-unpacked layout" >&2; exit 1; }
 [[ ! -e ${APP}/resources/bootstrap-python ]] \
 	|| { echo "bootstrap-python was still bundled" >&2; exit 1; }
