@@ -583,6 +583,22 @@ MY_PN=claude-desktop
 # the bridge drives XWayland, which Plasma Wayland sessions already have --
 # and fix the transparent window's headers and Duet panes; all of it runs
 # inside the app.
+#
+# 19.56994.1_p2 packages upstream's -2 of Anthropic's 19.56994.1 (skipping
+# 19.39161.7-4, -5 and 19.56994.1-1, whose changes it carries). Electron
+# moves 45.7.0 -> 45.8.2. File list and modes are identical to
+# 19.39161.7-3; the rebuilt Electron binary and libraries, native binding,
+# cowork-linux-helper and the Computer Use bridges keep their NEEDED sets and
+# glibc floors. MIME package, udev rules, icons and copyright are
+# byte-identical. The launcher only changes --diagnose text, recognises
+# Umbriel's UMBRIEL_SOCKET for wlroots-bridge and accepts two more
+# --trigger-shortcut actions, so the sed anchor below still matches once,
+# and the app.asar OVMF probe list still lacks OvmfX64, so the seed stays.
+# On GNOME (and KDE Plasma below 6.6) Quick write is now left to
+# Anthropic's own Wayland version, which installs its GNOME Shell extension
+# into the user's ~/.local/share/gnome-shell/extensions at runtime, so
+# nothing is installed system-wide for it; the rest of the patch sets
+# re-fit the patches to the new bundle and run inside the app.
 MY_TAG="v${MY_PV}${MY_PR:+-${MY_PR}}"
 SRC_URI="https://github.com/patrickjaja/claude-desktop-extra/releases/download/${MY_TAG}/${MY_PN}-${MY_PV}-${MY_PR:-1}-linux.tar.gz"
 
