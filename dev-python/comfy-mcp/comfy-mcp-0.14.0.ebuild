@@ -30,13 +30,16 @@ KEYWORDS="~amd64"
 # shells out to the `comfy` binary (PATH or COMFY_BIN) and asserts its
 # envelope schema major at runtime instead of pinning a dist. On Gentoo
 # that binary is dev-python/comfy-cli, dep'd without PYTHON_USEDEP since
-# it is a subprocess contract, not an import.
+# it is a subprocess contract, not an import. Older comfy-cli still runs,
+# but 1.32.0 is needed to download missing models into the folder the
+# running ComfyUI reads (`comfy model download --type`).
 RDEPEND="
 	>=dev-python/anyio-4.9[${PYTHON_USEDEP}]
 	>=dev-python/mcp-2.3[${PYTHON_USEDEP}]
 	<dev-python/mcp-3[${PYTHON_USEDEP}]
 	>=dev-python/pydantic-2[${PYTHON_USEDEP}]
-	dev-python/comfy-cli
+	>=dev-python/uvicorn-0.31.1[${PYTHON_USEDEP}]
+	>=dev-python/comfy-cli-1.32.0
 "
 
 # Plain pytest runs only the unit suite: pyproject addopts deselect the
