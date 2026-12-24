@@ -599,6 +599,20 @@ MY_PN=claude-desktop
 # into the user's ~/.local/share/gnome-shell/extensions at runtime, so
 # nothing is installed system-wide for it; the rest of the patch sets
 # re-fit the patches to the new bundle and run inside the app.
+#
+# 19.56994.1_p4 packages upstream's -4 (skipping -3, whose changes it
+# carries). Electron stays at 45.8.2. The file list and modes only gain a
+# top-level com.anthropic.Claude.desktop, which -3 added for the AUR
+# PKGBUILD; it is byte-identical to the entry in FILESDIR, which stays.
+# Only app.asar, the launcher and the four Computer Use bridges are
+# rebuilt, and they keep their NEEDED sets and glibc floors. MIME package,
+# udev rules, icons and copyright are byte-identical. The launcher only
+# changes --diagnose and Quick write routing (python3 was already used
+# there), so the sed anchor below still matches once, and the app.asar
+# OVMF probe list still lacks OvmfX64, so the seed stays. The opt-in
+# wlroots-bridge for other wlroots-protocol compositors (labwc, ...) and
+# this package's Quick write on GNOME 48+, Umbriel and Wayfire run through
+# the bundled bridges and need no new host tool.
 MY_TAG="v${MY_PV}${MY_PR:+-${MY_PR}}"
 SRC_URI="https://github.com/patrickjaja/claude-desktop-extra/releases/download/${MY_TAG}/${MY_PN}-${MY_PV}-${MY_PR:-1}-linux.tar.gz"
 
