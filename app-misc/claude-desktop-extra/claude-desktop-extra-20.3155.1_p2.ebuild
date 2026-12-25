@@ -613,6 +613,27 @@ MY_PN=claude-desktop
 # wlroots-bridge for other wlroots-protocol compositors (labwc, ...) and
 # this package's Quick write on GNOME 48+, Umbriel and Wayfire run through
 # the bundled bridges and need no new host tool.
+#
+# 20.3155.1_p2 packages upstream's -2 of Anthropic's 20.3155.1 (skipping
+# 19.56994.1-5, -6 and 20.3155.1-1, whose changes it carries); 20.x sorts
+# above every 19.x field by field. The Electron binary (45.8.2), the
+# Computer Use bridges and the launcher are byte-identical to 19.56994.1-4's,
+# as are the MIME package, udev rules, icons and copyright, so the sed
+# anchor below still matches once; the app.asar OVMF probe list still lacks
+# OvmfX64, so the seed stays. Besides app.asar, ion-dist.asar and the
+# Cowork smol-bin image, only the native binding and the static
+# cowork-linux-helper are rebuilt, with unchanged NEEDED sets and glibc
+# floors; the only entry gone is resources/ion-dist/index.html. New from
+# Anthropic, Quick write mutes other sound while dictating (on by default):
+# the native binding dlopens libpulse.so.0 for it and talks to a PulseAudio
+# server (pipewire[sound-server] or pulseaudio-daemon); without the library
+# the muting silently does nothing, hence an optfeature rather than an
+# RDEPEND. The patch sets drop the Diff view modes and Panel tabs switches
+# for Anthropic's own, keep a maximized, fullscreen or tiled main window at
+# the size the desktop gives it at start, add an opt-in wlroots-bridge for
+# other wlroots-protocol compositors and this package's Quick write on GNOME
+# 48+, Umbriel and Wayfire with configurable keys; all of it runs inside the
+# app or through the bundled bridges.
 MY_TAG="v${MY_PV}${MY_PR:+-${MY_PR}}"
 SRC_URI="https://github.com/patrickjaja/claude-desktop-extra/releases/download/${MY_TAG}/${MY_PN}-${MY_PV}-${MY_PR:-1}-linux.tar.gz"
 
@@ -877,6 +898,13 @@ pkg_postinst() {
 	# level and enabled Chromium's Web Bluetooth Blink feature in the
 	# launcher; it needs a running bluetoothd (upstream Suggests).
 	optfeature "Hardware Buddy (Nibblet) Bluetooth pairing" net-wireless/bluez
+
+	# v20.3155.1: Quick write mutes other sound while dictating (Settings ->
+	# Desktop app, on by default). The native binding dlopens libpulse.so.0
+	# and needs a PulseAudio server -- pipewire[sound-server] or
+	# pulseaudio-daemon; without the library the muting is skipped.
+	optfeature "muting other sound while Quick write dictates" \
+		media-libs/libpulse
 
 	# v1.32352.1 added flag-gated Remote Control and remote SSH session
 	# backends. Their default transport spawns the system "ssh" off PATH
