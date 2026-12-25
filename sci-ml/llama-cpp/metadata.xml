@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>hossie@hossie.de</email>
+	</maintainer>
+	<use>
+		<flag name="blis">Use <pkg>sci-libs/blis</pkg> for the BLAS backend</flag>
+		<flag name="flexiblas">Use <pkg>sci-libs/flexiblas</pkg> for the BLAS backend</flag>
+		<flag name="openblas">Use <pkg>sci-libs/openblas</pkg> for the BLAS backend</flag>
+		<flag name="opencl">Build an OpenCL backend, so far only works on Adreno and Intel GPUs</flag>
+		<flag name="openssl">Use openssl to support HTTPS</flag>
+		<flag name="rdma">Support RDMA transport in the RPC backend</flag>
+		<flag name="rocm">Build a HIP (ROCm) backend</flag>
+		<flag name="web">Embed the prebuilt web interface in llama-server</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">ggml-org/llama.cpp</remote-id>
+	</upstream>
+</pkgmetadata>
