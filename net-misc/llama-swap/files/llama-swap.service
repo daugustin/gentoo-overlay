@@ -1,0 +1,23 @@
+[Unit]
+Description=llama-swap LLM model swapping proxy
+Documentation=https://github.com/mostlygeek/llama-swap
+
+[Service]
+Type=simple
+# Defaults; override them in ~/.config/llama-swap/llama-swap.env
+# (or with "systemctl --user edit llama-swap.service"):
+#   LLAMA_SWAP_CONFIG  path to the config file
+#   LLAMA_SWAP_LISTEN  listen address (use :8080 to listen on all interfaces)
+#   LLAMA_SWAP_ARGS    extra command line options, e.g. -watch-config
+Environment=LLAMA_SWAP_CONFIG=%h/.config/llama-swap/config.yaml
+Environment=LLAMA_SWAP_LISTEN=127.0.0.1:8080
+Environment=LLAMA_SWAP_ARGS=
+EnvironmentFile=-%h/.config/llama-swap/llama-swap.env
+ExecStart=/usr/bin/llama-swap -config ${LLAMA_SWAP_CONFIG} -listen ${LLAMA_SWAP_LISTEN} $LLAMA_SWAP_ARGS
+# llama-swap reloads its config on SIGHUP
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

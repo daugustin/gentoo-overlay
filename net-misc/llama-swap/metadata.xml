@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>hossie@hossie.de</email>
+	</maintainer>
+	<use>
+		<flag name="ui">Build and embed the Svelte web UI</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">mostlygeek/llama-swap</remote-id>
+	</upstream>
+	<longdescription>
+		llama-swap runs multiple generative AI models on a single machine and
+		hot-swaps between them on demand. It works with any OpenAI and Anthropic
+		API compatible inference server including llama.cpp, vLLM, and
+		stable-diffusion.cpp.
+	</longdescription>
+</pkgmetadata>
