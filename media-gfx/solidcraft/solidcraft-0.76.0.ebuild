@@ -28,7 +28,7 @@ CRATES="
 	android_system_properties@0.1.6
 	anyhow@1.0.104
 	arbitrary@1.5.0
-	arboard@3.6.1
+	arboard@3.7.0
 	argon2@0.5.3
 	arrayref@0.3.9
 	arrayvec@0.7.8
@@ -36,7 +36,7 @@ CRATES="
 	ash@0.38.0+1.3.281
 	async-broadcast@0.7.2
 	async-channel@2.5.0
-	async-executor@1.14.0
+	async-executor@1.14.1
 	async-fs@2.2.0
 	async-io@2.6.0
 	async-lock@3.4.2
@@ -72,23 +72,25 @@ CRATES="
 	blowfish@0.9.1
 	buffer-redux@1.1.0
 	bumpalo@3.20.3
+	bytecount@0.6.9
 	bytemuck@1.25.2
 	bytemuck_derive@1.12.1
 	byteorder-lite@0.1.0
 	byteorder@1.5.0
 	bytes@1.12.1
-	cadmpeg-codec-freecad@0.7.3
-	cadmpeg-codec-iges@0.7.3
-	cadmpeg-codec-rhino@0.7.3
-	cadmpeg-codec-step@0.7.3
-	cadmpeg-codec-usd@0.7.3
-	cadmpeg-container@0.7.3
-	cadmpeg-core@0.7.3
-	cadmpeg-derive@0.7.3
-	cadmpeg-ir@0.7.3
-	cadmpeg-measure@0.7.3
-	cadmpeg-registry@0.7.3
-	cadmpeg-tessellate@0.7.3
+	cadmpeg-codec-creo@0.7.13
+	cadmpeg-codec-freecad@0.7.13
+	cadmpeg-codec-iges@0.7.13
+	cadmpeg-codec-rhino@0.7.13
+	cadmpeg-codec-step@0.7.13
+	cadmpeg-codec-usd@0.7.13
+	cadmpeg-container@0.7.13
+	cadmpeg-core@0.7.13
+	cadmpeg-derive@0.7.13
+	cadmpeg-ir@0.7.13
+	cadmpeg-measure@0.7.13
+	cadmpeg-registry@0.7.13
+	cadmpeg-tessellate@0.7.13
 	calloop-wayland-source@0.3.0
 	calloop-wayland-source@0.4.1
 	calloop@0.13.0
@@ -112,7 +114,7 @@ CRATES="
 	ciborium-ll@0.2.2
 	ciborium@0.2.2
 	cipher@0.4.4
-	clipboard-win@5.4.1
+	clipboard-win@5.5.0
 	cmac@0.7.2
 	cobs@0.3.0
 	codespan-reporting@0.13.1
@@ -133,22 +135,23 @@ CRATES="
 	core-graphics@0.23.2
 	core_detect@1.0.0
 	coset@0.4.2
+	cow-utils@0.1.3
 	cpp_demangle@0.5.1
 	cpufeatures@0.2.17
 	cpufeatures@0.3.1
-	cranelift-assembler-x64-meta@0.135.11
-	cranelift-assembler-x64@0.135.11
-	cranelift-bforest@0.135.11
-	cranelift-bitset@0.135.11
-	cranelift-codegen-meta@0.135.11
-	cranelift-codegen-shared@0.135.11
-	cranelift-codegen@0.135.11
-	cranelift-control@0.135.11
-	cranelift-entity@0.135.11
-	cranelift-frontend@0.135.11
-	cranelift-isle@0.135.11
-	cranelift-native@0.135.11
-	cranelift-srcgen@0.135.11
+	cranelift-assembler-x64-meta@0.135.12
+	cranelift-assembler-x64@0.135.12
+	cranelift-bforest@0.135.12
+	cranelift-bitset@0.135.12
+	cranelift-codegen-meta@0.135.12
+	cranelift-codegen-shared@0.135.12
+	cranelift-codegen@0.135.12
+	cranelift-control@0.135.12
+	cranelift-entity@0.135.12
+	cranelift-frontend@0.135.12
+	cranelift-isle@0.135.12
+	cranelift-native@0.135.12
+	cranelift-srcgen@0.135.12
 	crc24@0.1.6
 	crc32fast@1.5.2
 	crossbeam-channel@0.5.17
@@ -199,7 +202,6 @@ CRATES="
 	ed25519@2.2.3
 	either@1.19.0
 	elliptic-curve@0.13.8
-	embed-resource@3.0.12
 	embedded-io@0.4.0
 	embedded-io@0.6.1
 	encoding_rs@0.8.42
@@ -216,7 +218,8 @@ CRATES="
 	fastrand@2.5.0
 	fax@0.2.7
 	fdeflate@0.3.7
-	fearless_simd@0.4.1
+	fearless_simd@1.3.0
+	fearless_simd_macros@0.1.0
 	ff@0.13.1
 	fiat-crypto@0.2.9
 	find-msvc-tools@0.1.14
@@ -226,7 +229,7 @@ CRATES="
 	fnv@1.0.7
 	foldhash@0.1.5
 	foldhash@0.2.0
-	font-types@0.12.6
+	font-types@0.12.7
 	fontdb@0.24.0
 	foreign-types-macros@0.2.4
 	foreign-types-shared@0.3.1
@@ -244,8 +247,6 @@ CRATES="
 	futures-util@0.3.34
 	futures@0.3.34
 	generic-array@0.14.7
-	gerber-types@0.7.0
-	gerber_parser@0.5.0
 	gethostname@1.1.0
 	getrandom@0.2.17
 	getrandom@0.3.4
@@ -255,7 +256,7 @@ CRATES="
 	gimli@0.33.0
 	gimli@0.34.0
 	gl_generator@0.14.0
-	glifo@0.3.0
+	glifo@0.5.0
 	glow@0.17.0
 	gltf-derive@1.4.1
 	gltf-json@1.4.1
@@ -270,6 +271,7 @@ CRATES="
 	guillotiere@0.7.0
 	half@2.7.1
 	harfrust@0.12.0
+	harfrust@0.15.0
 	hashbrown@0.15.5
 	hashbrown@0.16.1
 	hashbrown@0.17.1
@@ -284,13 +286,17 @@ CRATES="
 	hybrid-array@0.4.15
 	iana-time-zone-haiku@0.1.2
 	iana-time-zone@0.1.65
-	icu_collections@2.3.0
-	icu_locale_core@2.3.0
-	icu_normalizer@2.3.0
-	icu_normalizer_data@2.3.0
-	icu_properties@2.3.0
-	icu_properties_data@2.3.0
-	icu_provider@2.3.1
+	icu_collections@2.4.0
+	icu_locale_core@2.4.0
+	icu_locale_fallback@2.4.0
+	icu_locale_fallback_data@2.4.0
+	icu_normalizer@2.4.0
+	icu_normalizer_data@2.4.0
+	icu_properties@2.4.0
+	icu_properties_data@2.4.0
+	icu_provider@2.4.0
+	icu_segmenter@2.4.0
+	icu_segmenter_data@2.4.0
 	id-arena@2.3.0
 	idea@0.5.1
 	ident_case@1.0.1
@@ -324,8 +330,6 @@ CRATES="
 	khronos-egl@6.0.0
 	khronos_api@3.1.0
 	kurbo@0.13.1
-	lazy-regex-proc_macros@3.6.2
-	lazy-regex@3.6.2
 	lazy_static@1.5.1
 	leb128fmt@0.1.0
 	libc@0.2.190
@@ -339,7 +343,7 @@ CRATES="
 	litemap@0.8.3
 	litrs@1.0.0
 	lock_api@0.4.14
-	log@0.4.34
+	log@0.4.35
 	mach2@0.6.0
 	maybe-owned@0.3.4
 	md-5@0.10.6
@@ -354,8 +358,6 @@ CRATES="
 	moxcms@0.8.1
 	muda@0.21.2
 	multiversion_no_op@1.0.0
-	naga-types@30.0.2
-	naga@30.0.2
 	ndk-context@0.1.1
 	ndk-sys@0.6.0+11769913
 	ndk@0.9.0
@@ -364,9 +366,11 @@ CRATES="
 	no-std-compat@0.4.1
 	nohash-hasher@0.2.0
 	nom@8.0.0
+	nonmax@0.5.5
 	ntapi@0.4.3
 	num-bigint-dig@0.8.6
 	num-bigint@0.4.8
+	num-bigint@0.5.1
 	num-complex@0.4.6
 	num-integer@0.1.47
 	num-iter@0.1.46
@@ -414,6 +418,20 @@ CRATES="
 	ordered-float@5.5.0
 	ordered-stream@0.2.0
 	os_pipe@1.2.3
+	oxc_allocator@0.161.0
+	oxc_ast@0.161.0
+	oxc_ast_macros@0.161.0
+	oxc_ast_visit@0.161.0
+	oxc_data_structures@0.161.0
+	oxc_diagnostics@0.161.0
+	oxc_ecmascript@0.161.0
+	oxc_estree@0.161.0
+	oxc_index@5.0.1
+	oxc_parser@0.161.0
+	oxc_regular_expression@0.161.0
+	oxc_span@0.161.0
+	oxc_str@0.161.0
+	oxc_syntax@0.161.0
 	p256@0.13.2
 	p384@0.13.1
 	p521@0.13.3
@@ -433,7 +451,7 @@ CRATES="
 	phf_shared@0.14.0
 	pico-args@0.5.0
 	pin-project-internal@1.1.13
-	pin-project-lite@0.2.17
+	pin-project-lite@0.2.19
 	pin-project@1.1.13
 	piper@0.2.5
 	pkcs1@0.7.5
@@ -457,8 +475,8 @@ CRATES="
 	proc-macro2@1.0.107
 	profiling@1.0.18
 	proptest@1.12.0
-	pulley-interpreter@48.0.11
-	pulley-macros@48.0.11
+	pulley-interpreter@48.0.12
+	pulley-macros@48.0.12
 	pxfm@0.1.30
 	quick-error@2.0.1
 	quick-xml@0.41.0
@@ -478,6 +496,7 @@ CRATES="
 	rayon-core@1.13.0
 	rayon@1.12.0
 	read-fonts@0.41.0
+	read-fonts@0.46.0
 	recvmsg@1.0.0
 	redox_syscall@0.4.1
 	redox_syscall@0.5.18
@@ -489,6 +508,7 @@ CRATES="
 	regex-automata@0.4.18
 	regex-syntax@0.8.11
 	regex@1.13.1
+	relative-path@2.1.0
 	renderdoc-sys@1.1.0
 	replace_with@0.1.8
 	resvg@0.50.0
@@ -500,8 +520,11 @@ CRATES="
 	ring@0.17.14
 	ripemd@0.1.3
 	robust@1.2.0
-	ron@0.12.2
+	ron@0.12.3
 	roxmltree@0.21.1
+	rquickjs-core@0.15.0
+	rquickjs-sys@0.15.0
+	rquickjs@0.15.0
 	rsa@0.9.10
 	rustc-demangle@0.1.28
 	rustc-hash@1.1.0
@@ -533,6 +556,7 @@ CRATES="
 	self_cell@1.3.0
 	semver@1.0.28
 	send_wrapper@0.6.0
+	seq-macro@0.3.6
 	serde@1.0.230
 	serde_bytes@0.11.19
 	serde_core@1.0.230
@@ -559,11 +583,12 @@ CRATES="
 	simdutf8@0.1.5
 	simplecss@0.2.2
 	siphasher@1.0.4
-	skrifa@0.44.0
+	skrifa@0.49.0
 	slab@0.4.12
 	slotmap@1.1.1
 	smallvec@1.16.2
 	smartstring@1.0.1
+	smawk@0.3.3
 	smed-client@0.2.1
 	smithay-client-toolkit@0.19.2
 	smithay-client-toolkit@0.20.0
@@ -581,19 +606,19 @@ CRATES="
 	static_assertions@1.1.0
 	strict-num@0.1.1
 	strsim@0.11.1
-	strum@0.27.2
-	strum_macros@0.27.2
 	subtle@2.6.1
 	svgtypes@0.16.2
 	syn@2.0.119
 	syn@3.0.6
 	synstructure@0.13.2
+	synstructure@0.14.0
 	sys-locale@0.3.2
 	sysinfo@0.40.1
 	tap@1.0.1
 	target-lexicon@0.13.5
 	tempfile@3.27.0
 	termcolor@1.4.1
+	textwrap@0.16.4
 	thin-vec@0.2.21
 	thiserror-impl@1.0.69
 	thiserror-impl@2.0.21
@@ -604,9 +629,9 @@ CRATES="
 	tiny-keccak@2.0.2
 	tiny-skia-path@0.12.0
 	tiny-skia@0.12.0
-	tinystr@0.8.4
+	tinystr@0.8.5
 	tinyvec@1.13.3
-	tokio@1.53.2
+	tokio@1.54.1
 	toml@0.9.12+spec-1.1.0
 	toml@1.1.8+spec-1.1.0
 	toml_datetime@0.7.5+spec-1.1.0
@@ -630,6 +655,7 @@ CRATES="
 	unarray@0.1.4
 	unicode-bidi@0.3.18
 	unicode-general-category@1.1.0
+	unicode-id-start@1.5.0
 	unicode-ident@1.0.26
 	unicode-normalization@0.1.26
 	unicode-properties@0.1.5
@@ -646,11 +672,9 @@ CRATES="
 	utf8-zero@0.8.1
 	utf8_iter@1.0.4
 	uuid@1.27.0
-	vello_common@0.2.0
-	vello_cpu@0.2.0
+	vello_common@0.4.0
+	vello_cpu@0.4.0
 	version_check@0.9.5
-	vswhom-sys@0.1.3
-	vswhom@0.1.0
 	walkdir@2.5.0
 	wasi@0.11.1+wasi-snapshot-preview1
 	wasip2@1.0.4+wasi-0.2.12
@@ -665,20 +689,20 @@ CRATES="
 	wasmparser@0.254.2
 	wasmparser@0.263.0
 	wasmprinter@0.254.2
-	wasmtime-environ@48.0.11
-	wasmtime-internal-cache@48.0.11
-	wasmtime-internal-component-macro@48.0.11
-	wasmtime-internal-component-util@48.0.11
-	wasmtime-internal-core@48.0.11
-	wasmtime-internal-cranelift@48.0.11
-	wasmtime-internal-fiber@48.0.11
-	wasmtime-internal-jit-debug@48.0.11
-	wasmtime-internal-jit-icache-coherence@48.0.11
-	wasmtime-internal-unwinder@48.0.11
-	wasmtime-internal-versioned-export-macros@48.0.11
-	wasmtime-internal-winch@48.0.11
-	wasmtime-internal-wit-bindgen@48.0.11
-	wasmtime@48.0.11
+	wasmtime-environ@48.0.12
+	wasmtime-internal-cache@48.0.12
+	wasmtime-internal-component-macro@48.0.12
+	wasmtime-internal-component-util@48.0.12
+	wasmtime-internal-core@48.0.12
+	wasmtime-internal-cranelift@48.0.12
+	wasmtime-internal-fiber@48.0.12
+	wasmtime-internal-jit-debug@48.0.12
+	wasmtime-internal-jit-icache-coherence@48.0.12
+	wasmtime-internal-unwinder@48.0.12
+	wasmtime-internal-versioned-export-macros@48.0.12
+	wasmtime-internal-winch@48.0.12
+	wasmtime-internal-wit-bindgen@48.0.12
+	wasmtime@48.0.12
 	wast@263.0.0
 	wat@1.263.0
 	wayland-backend@0.3.17
@@ -697,21 +721,12 @@ CRATES="
 	webbrowser@1.2.4
 	webpki-root-certs@1.0.10
 	weezl@0.1.12
-	wgpu-core-deps-apple@30.0.2
-	wgpu-core-deps-emscripten@30.0.2
-	wgpu-core-deps-wasm@30.0.2
-	wgpu-core-deps-windows-linux-android@30.0.2
-	wgpu-core@30.0.2
-	wgpu-hal@30.0.2
-	wgpu-naga-bridge@30.0.2
-	wgpu-types@30.0.2
-	wgpu@30.0.2
 	widestring@1.2.1
 	winapi-i686-pc-windows-gnu@0.4.0
 	winapi-util@0.1.11
 	winapi-x86_64-pc-windows-gnu@0.4.0
 	winapi@0.3.9
-	winch-codegen@48.0.11
+	winch-codegen@48.0.12
 	windows-collections@0.3.2
 	windows-core@0.62.2
 	windows-future@0.3.2
@@ -765,8 +780,8 @@ CRATES="
 	xkeysym@0.2.1
 	xml-rs@0.8.29
 	xmlparser@0.13.6
-	yoke-derive@0.8.2
-	yoke@0.8.3
+	yoke-derive@0.8.4
+	yoke@0.8.4
 	zbus-lockstep-macros@0.5.2
 	zbus-lockstep@0.5.2
 	zbus@4.4.0
@@ -784,11 +799,12 @@ CRATES="
 	zeroize@1.9.1
 	zeroize_derive@1.5.0
 	zerotrie@0.2.5
-	zerovec-derive@0.11.6
-	zerovec@0.11.8
+	zerovec-derive@0.11.7
+	zerovec@0.11.9
 	zip@9.1.3
 	zlib-rs@0.6.8
 	zmij@1.0.23
+	zmij_ecma@1.0.23
 	zopfli@0.8.3
 	zstd-safe@7.4.1
 	zstd-sys@2.1.3+zstd.1.5.7
@@ -803,9 +819,12 @@ CRATES="
 	zvariant_utils@4.2.0
 "
 
-RUST_MIN_VER="1.95.0"
+RUST_MIN_VER="1.98.0"
 
 inherit cargo desktop xdg
+
+# Pinned in Cargo.toml's [patch.crates-io] until wgpu 30.0.3 is out
+WGPU_COMMIT="b658cd09d1bbf66c65bd7cdcbd74647982ed9930"
 
 DESCRIPTION="Parametric 3D CAD application with a headless CLI and MCP server"
 HOMEPAGE="
@@ -815,12 +834,17 @@ HOMEPAGE="
 SRC_URI="
 	https://github.com/tangency-labs/${PN}/archive/refs/tags/v${PV}.tar.gz
 		-> ${P}.tar.gz
+	https://github.com/gfx-rs/wgpu/archive/${WGPU_COMMIT}.tar.gz
+		-> wgpu-${WGPU_COMMIT}.gh.tar.gz
 	${CARGO_CRATE_URIS}
 "
 
 # Code: MIT or Apache-2.0; name, logo, icons: SolidCraft-Brand;
-# embedded UI and sketch fonts (IBM Plex, Liberation Sans): OFL-1.1
-LICENSE="|| ( Apache-2.0 MIT ) SolidCraft-Brand OFL-1.1"
+# embedded UI and sketch fonts (IBM Plex, Liberation Sans): OFL-1.1;
+# egui's fallback fonts: OFL-1.1, UbuntuFontLicense-1.0
+LICENSE="
+	|| ( Apache-2.0 MIT ) SolidCraft-Brand OFL-1.1 UbuntuFontLicense-1.0
+"
 # Dependent crate licenses
 LICENSE+="
 	0BSD Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD-2 BSD Boost-1.0
@@ -856,6 +880,20 @@ RDEPEND="
 DOCS=( README.md ATTRIBUTION.md NOTICE THIRD-PARTY-LICENSES.txt )
 
 QA_FLAGS_IGNORED="usr/bin/${PN} usr/bin/${PN}-cli"
+
+src_prepare() {
+	default
+
+	# cargo.eclass' GIT_CRATES cannot be used here: it overrides git sources
+	# with [patch], which cargo doesn't apply to entries of another [patch]
+	local crate
+	for crate in naga wgpu; do
+		grep -q "^${crate} = { git = .*${WGPU_COMMIT}" Cargo.toml ||
+			die "${crate} is not pinned to WGPU_COMMIT"
+		sed -e "s|^${crate} = { git = .*|${crate} = { path = \"${WORKDIR}/wgpu-${WGPU_COMMIT}/${crate}\" }|" \
+			-i Cargo.toml || die
+	done
+}
 
 src_configure() {
 	# Upstream defaults, minus the anonymous usage statistics unless asked for
@@ -895,9 +933,10 @@ src_install() {
 	insinto /usr/share/mime/packages
 	newins "${linux}/${app_id}.mime.xml" "${app_id}.xml"
 
-	# Release date = tag commit date (GitHub archives carry it as mtime)
+	# Release date = tag commit date (GitHub archives carry it as mtime;
+	# not Cargo.toml's, which src_prepare edits)
 	local date
-	date=$(date -u -r Cargo.toml +%F) || die
+	date=$(date -u -r README.md +%F) || die
 	sed -e "s/@VERSION@/${PV}/g" -e "s/@DATE@/${date}/g" \
 		"${linux}/${app_id}.metainfo.xml.in" \
 		> "${T}/${app_id}.metainfo.xml" || die
