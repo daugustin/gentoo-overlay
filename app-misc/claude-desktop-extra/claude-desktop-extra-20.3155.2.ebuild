@@ -646,6 +646,19 @@ MY_PN=claude-desktop
 # leave an unreadable theme config untouched and accept key combinations as
 # Quick write hold keys on KDE Plasma through the bundled bridge; all of it
 # runs inside the app or through the bundled bridges.
+#
+# 20.3155.2 packages upstream's first release of Anthropic's 20.3155.2
+# (skipping 20.3155.1-6, whose changes it carries). Electron (45.8.2), the
+# Computer Use bridges, the static cowork-linux-helper and the launcher are
+# byte-identical to 20.3155.1-5's, as are the file list and modes, the MIME
+# package, udev rules, icons and copyright, so the sed anchor below still
+# matches once; the app.asar OVMF probe list still lacks OvmfX64, so the
+# seed stays. Besides app.asar, ion-dist.asar and the Cowork smol-bin image,
+# only the native binding is rebuilt, with an unchanged NEEDED set,
+# GLIBC_2.34 floor and libpulse dlopen. The patch sets fix the Neon Rain
+# backdrop loop and refuse reserved Quick write combinations on every path
+# on KDE Plasma; all of it runs inside the app or through the bundled
+# bridges.
 MY_TAG="v${MY_PV}${MY_PR:+-${MY_PR}}"
 SRC_URI="https://github.com/patrickjaja/claude-desktop-extra/releases/download/${MY_TAG}/${MY_PN}-${MY_PV}-${MY_PR:-1}-linux.tar.gz"
 
