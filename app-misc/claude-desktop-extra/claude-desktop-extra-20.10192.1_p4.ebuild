@@ -26,11 +26,9 @@ MY_PN=claude-desktop
 #    libraries they dlopen, against RDEPEND
 #  - the launcher, and upstream's packaging/ (PKGBUILD depends)
 #
-# 20.3155.2_p3 (skipping -2, whose changes it carries): only app.asar and the
-# launcher differ from -1. Upstream added Gentoo support: the Cowork firmware
-# probe and --diagnose know sys-firmware/edk2-bin's OVMF path, so the launcher
-# is no longer patched here; "gentoo" is a known release stamp format; "Keep
-# computer awake" also works through elogind-inhibit.
+# 20.10192.1_p4: linked and dlopened libraries are unchanged. New are the
+# cdb-cowork-access helper, which runs the TPM and KVM helpers with a single
+# password prompt, and its polkit action.
 MY_TAG="v${MY_PV}${MY_PR:+-${MY_PR}}"
 SRC_URI="https://github.com/patrickjaja/claude-desktop-extra/releases/download/${MY_TAG}/${MY_PN}-${MY_PV}-${MY_PR:-1}-linux.tar.gz"
 
@@ -106,7 +104,7 @@ RDEPEND="
 
 pkg_setup() {
 	# The local Cowork VM needs /dev/kvm and /dev/vhost-vsock; the app's
-	# "Enable KVM access" also loads vhost_vsock.
+	# Cowork "Set up" button also loads vhost_vsock.
 	if use cowork; then
 		CONFIG_CHECK="~KVM ~VHOST_VSOCK"
 		local WARNING_VHOST_VSOCK="needed for /dev/vhost-vsock (local Cowork)"
@@ -156,10 +154,12 @@ src_install() {
 		&& -f ${udev}/${policy}.kvm-access.policy \
 		&& -x ${udev}/cdb-kvm-access \
 		&& -f ${udev}/70-claude-desktop-extra-kvm.rules \
-		&& -f ${udev}/claude-desktop-extra-vsock.conf ]] \
+		&& -f ${udev}/claude-desktop-extra-vsock.conf \
+		&& -f ${udev}/${policy}.cowork-access.policy \
+		&& -x ${udev}/cdb-cowork-access ]] \
 		|| die "linux-udev layout changed"
 	insinto /usr/share/polkit-1/actions
-	doins "${udev}/${policy}".{tpm,kvm}-access.policy
+	doins "${udev}/${policy}".{tpm,kvm,cowork}-access.policy
 
 	local icon size
 	[[ -f ${S}/icons/hicolor/256x256/apps/${MY_PN}.png ]] \
@@ -236,10 +236,12 @@ pkg_postinst() {
 
 	optfeature "Hardware Buddy (Nibblet) Bluetooth pairing" net-wireless/bluez
 
-	# dlopened; also needs a PulseAudio server (pipewire[sound-server] or
-	# pulseaudio-daemon). Without it the muting is silently skipped.
-	optfeature "muting other sound while Quick write dictates" \
-		media-libs/libpulse
+	# dlopened for recording and for muting other sound meanwhile; also needs
+	# a PulseAudio server. Without either, dictation reports "Microphone
+	# unavailable".
+	optfeature "Quick write dictation (with a running PulseAudio server)" \
+		"media-libs/libpulse media-video/pipewire[sound-server]" \
+		"media-libs/libpulse media-sound/pulseaudio-daemon"
 
 	# Without the ssh client the app falls back to a bundled SSH library.
 	optfeature "Remote Control / remote SSH sessions via the OpenSSH client" \
@@ -256,7 +258,7 @@ pkg_postinst() {
 			sys-auth/elogind
 	fi
 
-	# The Enable/Disable buttons run the bundled helpers through pkexec;
+	# Set up/Enable/Disable run the bundled helpers through pkexec;
 	# "disable" clears the device node's ACL with setfacl.
 	optfeature "TPM/KVM access buttons (Settings -> Extra -> Cowork (Linux))" \
 		sys-auth/polkit
@@ -265,7 +267,7 @@ pkg_postinst() {
 		elog "Cloud Cowork and Dispatch reach this computer's Computer Use only"
 		elog "with access to /dev/tpmrm0. To grant it to the active seat user"
 		elog "through an opt-in udev rule, use Settings -> Extra -> Cowork (Linux)"
-		elog "or run:"
+		elog "-> Set up, or run:"
 		elog "  /usr/lib/${MY_PN}/resources/linux-udev/cdb-tpm-access enable"
 		elog "as root (\"disable\" removes the rule again). Without a logind seat,"
 		elog "add the user to the tss group instead."
@@ -274,7 +276,7 @@ pkg_postinst() {
 		elog "The local Cowork VM needs read/write on /dev/kvm and"
 		elog "/dev/vhost-vsock. To grant both to the active seat user through an"
 		elog "opt-in udev rule (and load vhost_vsock at boot), use Settings ->"
-		elog "Extra -> Cowork (Linux) -> Enable KVM access, or run:"
+		elog "Extra -> Cowork (Linux) -> Set up, or run:"
 		elog "  /usr/lib/${MY_PN}/resources/linux-udev/cdb-kvm-access enable"
 		elog "as root (\"disable\" removes it again), then restart the app."
 	fi
