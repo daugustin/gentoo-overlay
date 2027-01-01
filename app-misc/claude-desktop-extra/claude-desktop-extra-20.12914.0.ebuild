@@ -26,9 +26,7 @@ MY_PN=claude-desktop
 #    libraries they dlopen, against RDEPEND
 #  - the launcher, and upstream's packaging/ (PKGBUILD depends)
 #
-# 20.10192.1_p4: linked and dlopened libraries are unchanged. New are the
-# cdb-cowork-access helper, which runs the TPM and KVM helpers with a single
-# password prompt, and its polkit action.
+# 20.12914.0: file list, linked libraries, launcher and packaging unchanged.
 MY_TAG="v${MY_PV}${MY_PR:+-${MY_PR}}"
 SRC_URI="https://github.com/patrickjaja/claude-desktop-extra/releases/download/${MY_TAG}/${MY_PN}-${MY_PV}-${MY_PR:-1}-linux.tar.gz"
 
