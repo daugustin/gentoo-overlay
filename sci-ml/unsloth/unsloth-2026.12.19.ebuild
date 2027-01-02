@@ -1,4 +1,4 @@
-# Copyright 2026 Gentoo Authors
+# Copyright 2026-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -11,9 +11,9 @@ inherit distutils-r1 optfeature pypi
 
 # Upstream stopped uploading sdists to PyPI after 2026.3.4 (and removed
 # the later ones), so install the wheel. The top-level install.sh is not in
-# the wheel; take it from the commit that bumped unsloth/_version.py to ${PV}
-# (upstream does not tag PyPI releases).
-INSTALLER_COMMIT="bf33daf24150fb37d983c5927a14d05ab99eda84"
+# the wheel; take it from the "Installers: pin unsloth>=${PV}" commit that
+# follows each release (upstream does not tag PyPI releases).
+INSTALLER_COMMIT="7b03f66ce8e735e93dc9546527e6988060e34d2c"
 
 DESCRIPTION="Fast LLM fine-tuning and RL with the Unsloth Studio web UI and CLI"
 HOMEPAGE="
@@ -29,8 +29,9 @@ SRC_URI="
 S=${WORKDIR}
 
 # Apache-2.0 for the library, AGPL-3 for the CLI and the Studio web UI
-# (studio/), MIT for vendored web/tokenizer assets in the Studio backend.
-LICENSE="Apache-2.0 AGPL-3 MIT"
+# (studio/), MIT for vendored web/tokenizer assets in the Studio backend,
+# BSD and BSD-2 for the pdf.js cmaps and OpenJPEG wasm in the web frontend.
+LICENSE="Apache-2.0 AGPL-3 BSD BSD-2 MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 
